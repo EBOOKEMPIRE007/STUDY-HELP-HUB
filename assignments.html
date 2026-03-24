@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Assignments - StudyHelp</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    background: #0a0a0f;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+}
+
+/* HEADER */
+h1 {
+    margin-top: 40px;
+    font-size: 2.5rem;
+    background: linear-gradient(90deg, cyan, purple);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+/* GRID */
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 50px;
+}
+
+/* CARDS */
+.card {
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+    margin: 15px;
+    padding: 30px;
+    border-radius: 15px;
+    width: 220px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-size: 18px;
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.05);
+    background: rgba(255,255,255,0.1);
+}
+
+/* BACK BUTTON */
+.back {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: linear-gradient(90deg, cyan, purple);
+    padding: 10px 20px;
+    border-radius: 20px;
+    color: black;
+    text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<a href="index.html" class="back">← Back</a>
+
+<h1>Choose Assignment Type</h1>
+
+<div class="container">
+    <div class="card" onclick="sendWA('School Assignment')">School</div>
+    <div class="card" onclick="sendWA('College Assignment')">College</div>
+    <div class="card" onclick="sendWA('B.Tech Assignment')">B.Tech</div>
+    <div class="card" onclick="sendWA('B.E. Assignment')">B.E.</div>
+    <div class="card" onclick="sendWA('Medical Project')">Medical Project</div>
+    <div class="card" onclick="sendWA('BCA Assignment')">BCA</div>
+    <div class="card" onclick="sendWA('BSc Project')">BSc Project</div>
+    <div class="card" onclick="sendWA('PPT Work')">PPT</div>
+</div>
+
+<script>
+function sendWA(type) {
+    let message = `Hello StudyHelp,%0A
+I need help with: ${type}%0A
+Subject: ___%0A
+Deadline: ___%0A
+Please share price and details.`;
+
+    let url = "https://wa.me/917776958686?text=" + message;
+
+    window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
